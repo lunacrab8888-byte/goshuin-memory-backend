@@ -25,6 +25,7 @@ export default function ShrineDetailScreen() {
       setIsSaving(true);
       await addRecord({
         imageUri,
+        additionalImages: [],
         shrineName,
         location,
         deities,

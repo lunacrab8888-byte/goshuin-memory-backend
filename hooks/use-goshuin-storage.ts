@@ -4,6 +4,7 @@ import { useCallback, useEffect, useState } from "react";
 export interface GosuinRecord {
   id: string;
   imageUri: string;
+  additionalImages: string[];
   shrineName: string;
   location: string;
   deities: string[];
