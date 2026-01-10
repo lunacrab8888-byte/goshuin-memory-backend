@@ -1,48 +1,102 @@
-import { ScrollView, Text, View, TouchableOpacity } from "react-native";
+import { FlatList, Pressable, Text, View } from "react-native";
+import { useRouter } from "expo-router";
 
 import { ScreenContainer } from "@/components/screen-container";
+import { useGosuinStorage } from "@/hooks/use-goshuin-storage";
+import { Image } from "expo-image";
 
-/**
- * Home Screen - NativeWind Example
- *
- * This template uses NativeWind (Tailwind CSS for React Native).
- * You can use familiar Tailwind classes directly in className props.
- *
- * Key patterns:
- * - Use `className` instead of `style` for most styling
- * - Theme colors: use tokens directly (bg-background, text-foreground, bg-primary, etc.); no dark: prefix needed
- * - Responsive: standard Tailwind breakpoints work on web
- * - Custom colors defined in tailwind.config.js
- */
 export default function HomeScreen() {
-  return (
-    <ScreenContainer className="p-6">
-      <ScrollView contentContainerStyle={{ flexGrow: 1 }}>
-        <View className="flex-1 gap-8">
-          {/* Hero Section */}
-          <View className="items-center gap-2">
-            <Text className="text-4xl font-bold text-foreground">Welcome</Text>
-            <Text className="text-base text-muted text-center">
-              Edit app/(tabs)/index.tsx to get started
-            </Text>
-          </View>
+  const router = useRouter();
+  const { records, isLoading } = useGosuinStorage();
 
-          {/* Example Card */}
-          <View className="w-full max-w-sm self-center bg-surface rounded-2xl p-6 shadow-sm border border-border">
-            <Text className="text-lg font-semibold text-foreground mb-2">NativeWind Ready</Text>
-            <Text className="text-sm text-muted leading-relaxed">
-              Use Tailwind CSS classes directly in your React Native components.
-            </Text>
-          </View>
+  const handleRecordPress = (recordId: string) => {
+    router.push({
+      pathname: "/detail",
+      params: { id: recordId },
+    });
+  };
 
-          {/* Example Button */}
-          <View className="items-center">
-            <TouchableOpacity className="bg-primary px-6 py-3 rounded-full active:opacity-80">
-              <Text className="text-background font-semibold">Get Started</Text>
-            </TouchableOpacity>
+  const renderRecord = ({ item }: any) => {
+    const visitDate = new Date(item.visitDate);
+    const dateStr = visitDate.toLocaleDateString("ja-JP", {
+      year: "numeric",
+      month: "long",
+      day: "numeric",
+    });
+
+    return (
+      <Pressable
+        onPress={() => handleRecordPress(item.id)}
+        style={({ pressed }) => [
+          {
+            opacity: pressed ? 0.7 : 1,
+          },
+        ]}
+      >
+        <View className="bg-surface rounded-lg overflow-hidden mb-3 shadow-sm border border-border">
+          <View className="flex-row">
+            {/* 画像 */}
+            <Image
+              source={{ uri: item.imageUri }}
+              className="w-24 h-24"
+              contentFit="cover"
+            />
+
+            {/* 情報 */}
+            <View className="flex-1 p-3 justify-between">
+              <View>
+                <Text className="text-base font-semibold text-foreground">
+                  {item.shrineName}
+                </Text>
+                <Text className="text-sm text-muted mt-1">
+                  {item.location}
+                </Text>
+              </View>
+              <Text className="text-xs text-muted">
+                参拝日: {dateStr}
+              </Text>
+            </View>
           </View>
         </View>
-      </ScrollView>
+      </Pressable>
+    );
+  };
+
+  const emptyComponent = (
+    <View className="flex-1 items-center justify-center py-12">
+      <Text className="text-lg text-muted text-center">
+        まだ記録がありません
+      </Text>
+      <Text className="text-sm text-muted text-center mt-2">
+        「追加」タブから御朱印を撮影して記録を作成してください
+      </Text>
+    </View>
+  );
+
+  return (
+    <ScreenContainer className="p-4">
+      <View className="flex-1">
+        <Text className="text-2xl font-bold text-foreground mb-4">
+          参拝記録
+        </Text>
+
+        {isLoading ? (
+          <View className="flex-1 items-center justify-center">
+            <Text className="text-muted">読み込み中...</Text>
+          </View>
+        ) : (
+          <FlatList
+            data={records}
+            renderItem={renderRecord}
+            keyExtractor={(item) => item.id}
+            scrollEnabled={true}
+            ListEmptyComponent={emptyComponent}
+            contentContainerStyle={{
+              flexGrow: 1,
+            }}
+          />
+        )}
+      </View>
     </ScreenContainer>
   );
 }
