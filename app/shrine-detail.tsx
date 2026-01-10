@@ -1,6 +1,7 @@
-import { ScrollView, Text, View, Pressable, ActivityIndicator } from "react-native";
+import { ScrollView, Text, View, Pressable, ActivityIndicator, TextInput, Modal, Alert } from "react-native";
 import { useLocalSearchParams, useRouter } from "expo-router";
 import { useState } from "react";
+import DateTimePicker from "@react-native-community/datetimepicker";
 
 import { ScreenContainer } from "@/components/screen-container";
 import { Image } from "expo-image";
@@ -11,6 +12,8 @@ export default function ShrineDetailScreen() {
   const params = useLocalSearchParams();
   const { addRecord } = useGosuinStorage();
   const [isSaving, setIsSaving] = useState(false);
+  const [showDatePicker, setShowDatePicker] = useState(false);
+  const [visitDate, setVisitDate] = useState(new Date());
 
   const imageUri = params.imageUri as string;
   const shrineName = params.shrineName as string;
@@ -19,6 +22,21 @@ export default function ShrineDetailScreen() {
   const founded = params.founded as string;
   const history = params.history as string;
   const highlights = JSON.parse(params.highlights as string) as string[];
+
+  const handleDateChange = (event: any, selectedDate?: Date) => {
+    if (selectedDate) {
+      setVisitDate(selectedDate);
+    }
+    setShowDatePicker(false);
+  };
+
+  const formatDate = (date: Date) => {
+    return date.toLocaleDateString("ja-JP", {
+      year: "numeric",
+      month: "long",
+      day: "numeric",
+    });
+  };
 
   const handleSave = async () => {
     try {
@@ -32,7 +50,7 @@ export default function ShrineDetailScreen() {
         founded,
         history,
         highlights,
-        visitDate: new Date().toISOString(),
+        visitDate: visitDate.toISOString(),
       });
 
       // ホーム画面に戻る
@@ -57,6 +75,16 @@ export default function ShrineDetailScreen() {
             <Text className="text-primary font-semibold">← 戻る</Text>
           </Pressable>
 
+          {/* 分析結果の説明 */}
+          <View className="bg-primary bg-opacity-10 rounded-lg p-4 border border-primary border-opacity-30">
+            <Text className="text-sm text-primary font-semibold mb-1">
+              ✓ 分析完了
+            </Text>
+            <Text className="text-sm text-foreground leading-relaxed">
+              AIが御朱印の画像から神社を特定しました。以下の情報が自動取得されています。内容を確認して「この記録を保存する」をタップしてください。
+            </Text>
+          </View>
+
           {/* 画像 */}
           <View className="bg-surface rounded-lg overflow-hidden border border-border">
             <Image
@@ -75,6 +103,39 @@ export default function ShrineDetailScreen() {
               {location}
             </Text>
           </View>
+
+          {/* 参拝日 */}
+          <View>
+            <Text className="text-lg font-semibold text-foreground mb-2">
+              参拝日
+            </Text>
+            <Pressable
+              onPress={() => setShowDatePicker(true)}
+              style={({ pressed }) => [
+                {
+                  opacity: pressed ? 0.7 : 1,
+                },
+              ]}
+            >
+              <View className="bg-surface rounded-lg p-3 border border-border flex-row items-center justify-between">
+                <Text className="text-base text-foreground font-semibold">
+                  {formatDate(visitDate)}
+                </Text>
+                <Text className="text-primary text-sm">変更</Text>
+              </View>
+            </Pressable>
+          </View>
+
+          {/* 日付ピッカー */}
+          {showDatePicker && (
+            <DateTimePicker
+              value={visitDate}
+              mode="date"
+              display="spinner"
+              onChange={handleDateChange}
+              textColor="#11181C"
+            />
+          )}
 
           {/* 御祭神 */}
           <View>
