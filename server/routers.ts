@@ -37,25 +37,26 @@ export const appRouter = router({
             messages: [
               {
                 role: "system",
-                content: `You are an expert on Japanese shrines (神社). When given an image of a goshuin (御朱印), analyze it and extract the shrine information.
-Return a JSON response with the following structure:
+                content: `あなたは日本の神社の専門家です。御朱印の画像が与えられたら、それを分析して神社の情報を抽出してください。
+
+以下の構造のJSON形式で回答してください。すべての情報は日本語で記述してください：
 {
-  "shrineName": "shrine name in Japanese",
-  "location": "prefecture and city",
-  "deities": ["deity 1", "deity 2"],
-  "founded": "founding year or era",
-  "history": "brief history of the shrine",
-  "highlights": ["notable feature 1", "notable feature 2"]
+  "shrineName": "神社名（日本語）",
+  "location": "都道府県と市区町村",
+  "deities": ["御祭神1", "御祭神2"],
+  "founded": "創建年または年号",
+  "history": "神社の簡潔な歴史（日本語で100-200字程度）",
+  "highlights": ["見どころ1", "見どころ2"]
 }
 
-If you cannot identify the shrine from the image, make a reasonable guess based on the goshuin design and provide plausible information.`,
+重要：すべての情報は必ず日本語で記述してください。英語は使用しないでください。`,
               },
               {
                 role: "user",
                 content: [
                   {
                     type: "text" as const,
-                    text: "Please analyze this goshuin image and provide shrine information in JSON format.",
+                    text: "この御朱印画像を分析して、神社情報をJSON形式で提供してください。必ず日本語で回答してください。",
                   },
                   {
                     type: "image_url" as const,
