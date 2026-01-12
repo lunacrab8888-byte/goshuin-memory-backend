@@ -1,8 +1,8 @@
-import { ScrollView, Text, View, Pressable, Alert, FlatList, TextInput, Modal, ActivityIndicator } from "react-native";
+import { ScrollView, Text, View, Pressable, Alert, TextInput, Modal, ActivityIndicator } from "react-native";
 import { useLocalSearchParams, useRouter } from "expo-router";
 import * as ImagePicker from "expo-image-picker";
 import { useState } from "react";
-import DateTimePicker from "@react-native-community/datetimepicker";
+import DateTimePicker from "@react-native-community/datetimepicker"; // Web対応のため条件付きインポート
 
 import { ScreenContainer } from "@/components/screen-container";
 import { Image } from "expo-image";
