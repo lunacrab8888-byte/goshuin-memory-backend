@@ -77,12 +77,12 @@ export default function HomeScreen() {
           },
         ]}
       >
-        <View className="bg-surface rounded-lg overflow-hidden mb-3 shadow-sm border border-border">
+        <View className="bg-surface rounded-2xl overflow-hidden mb-3 shadow-sm border border-border">
           <View className="flex-row">
             {/* 画像 */}
             <Image
               source={{ uri: item.imageUri }}
-              className="w-24 h-24"
+              className="w-24 h-24 rounded-2xl"
               contentFit="cover"
             />
 
@@ -108,6 +108,9 @@ export default function HomeScreen() {
 
   const emptyComponent = (
     <View className="flex-1 items-center justify-center py-12">
+      <View className="mb-4">
+        <Text className="text-6xl text-center">🌙</Text>
+      </View>
       <Text className="text-lg text-muted text-center">
         {searchQuery || selectedMonth ? "該当する記録がありません" : "まだ記録がありません"}
       </Text>
@@ -127,18 +130,27 @@ export default function HomeScreen() {
   return (
     <ScreenContainer className="p-4">
       <View className="flex-1">
-        <Text className="text-2xl font-bold text-foreground mb-4">
-          参拝記録
-        </Text>
+        {/* ヘッダー */}
+        <View className="mb-6">
+          <View className="flex-row items-center gap-2 mb-2">
+            <Text className="text-3xl">🌙</Text>
+            <Text className="text-2xl font-bold text-foreground">
+              参拝記録
+            </Text>
+          </View>
+          <Text className="text-sm text-muted">
+            月の光に照らされた参拝の思い出
+          </Text>
+        </View>
 
         {/* 検索ボックス */}
         <View className="mb-4">
           <TextInput
             placeholder="神社名や所在地で検索..."
-            placeholderTextColor="#687076"
+            placeholderTextColor="#7B68A6"
             value={searchQuery}
             onChangeText={setSearchQuery}
-            className="bg-surface rounded-lg px-4 py-3 text-foreground border border-border"
+            className="bg-surface rounded-xl px-4 py-3 text-foreground border border-border"
           />
         </View>
 

@@ -87,13 +87,22 @@ export default function AddScreen() {
     <ScreenContainer className="p-4">
       <ScrollView contentContainerStyle={{ flexGrow: 1 }}>
         <View className="flex-1 gap-4">
-          <Text className="text-2xl font-bold text-foreground">
-            御朱印を追加
-          </Text>
+          {/* ヘッダー */}
+          <View className="mb-2">
+            <View className="flex-row items-center gap-2 mb-2">
+              <Text className="text-3xl">✨</Text>
+              <Text className="text-2xl font-bold text-foreground">
+                御朱印を追加
+              </Text>
+            </View>
+            <Text className="text-sm text-muted">
+              月の光に照らされた新しい思い出を記録
+            </Text>
+          </View>
 
           {/* 画像プレビュー */}
           {selectedImage ? (
-            <View className="bg-surface rounded-lg overflow-hidden border border-border">
+            <View className="bg-surface rounded-2xl overflow-hidden border-2 border-primary shadow-sm">
               <Image
                 source={{ uri: selectedImage }}
                 className="w-full aspect-square"
@@ -101,14 +110,19 @@ export default function AddScreen() {
               />
             </View>
           ) : (
-            <View className="bg-surface rounded-lg border-2 border-dashed border-border items-center justify-center aspect-square">
-              <Text className="text-muted">画像を選択してください</Text>
+            <View className="bg-surface rounded-2xl border-2 border-dashed border-primary/30 items-center justify-center aspect-square">
+              <View className="items-center gap-2">
+                <Text className="text-4xl">🌙</Text>
+                <Text className="text-muted text-center">
+                  画像を選択してください
+                </Text>
+              </View>
             </View>
           )}
 
           {/* エラーメッセージ */}
           {error && (
-            <View className="bg-error/10 rounded-lg p-3 border border-error">
+            <View className="bg-error/10 rounded-xl p-3 border border-error">
               <Text className="text-error text-sm">{error}</Text>
             </View>
           )}
@@ -124,9 +138,9 @@ export default function AddScreen() {
                 },
               ]}
             >
-              <View className="bg-primary rounded-lg p-4 items-center">
+              <View className="bg-primary rounded-xl p-4 items-center">
                 <Text className="text-white font-semibold">
-                  カメラで撮影
+                  📷 カメラで撮影
                 </Text>
               </View>
             </Pressable>
@@ -140,9 +154,9 @@ export default function AddScreen() {
                 },
               ]}
             >
-              <View className="bg-surface rounded-lg p-4 items-center border border-border">
+              <View className="bg-surface rounded-xl p-4 items-center border-2 border-primary/30">
                 <Text className="text-foreground font-semibold">
-                  ギャラリーから選択
+                  🖼️ ギャラリーから選択
                 </Text>
               </View>
             </Pressable>
@@ -157,12 +171,12 @@ export default function AddScreen() {
                   },
                 ]}
               >
-                <View className="bg-primary rounded-lg p-4 items-center flex-row justify-center gap-2">
+                <View className="bg-primary rounded-xl p-4 items-center flex-row justify-center gap-2">
             {analyzeMutation.isPending && (
                 <ActivityIndicator color="white" size="small" />
               )}
               <Text className="text-white font-semibold">
-                {analyzeMutation.isPending ? "分析中..." : "分析する"}
+                {analyzeMutation.isPending ? "分析中..." : "✨ 分析する"}
               </Text>
                 </View>
               </Pressable>
